@@ -2725,11 +2725,15 @@ function mostrarOpcionalesSYRA(itemId) {
   let html = "<h4>⚙️ Opcionales SYRA – " + item.modelo + "</h4>";
   def.opcionales.forEach(function(opc) {
     const tc = getTipoCambio();
-    const precioUSD = tc ? (opc.precio * opc.cant / tc).toLocaleString("es-AR", {minimumFractionDigits:0, maximumFractionDigits:0}) : "—";
     html += "<div style='margin-bottom:8px;font-size:0.83rem;'>";
     html += "<strong>" + opc.label + "</strong><br>";
-    html += "$ " + (opc.precio * opc.cant).toLocaleString("es-AR") + " c/IVA";
-    if (tc) html += " ≈ USD " + precioUSD + " (TC $" + Math.round(tc).toLocaleString("es-AR") + ")";
+    if (opc.precioUSD !== undefined) {
+      html += "USD " + (opc.precioUSD * opc.cant).toLocaleString("es-AR", {minimumFractionDigits:0, maximumFractionDigits:0}) + " + IVA 21%";
+    } else {
+      const precioUSD = tc ? (opc.precio * opc.cant / tc).toLocaleString("es-AR", {minimumFractionDigits:0, maximumFractionDigits:0}) : "—";
+      html += "$ " + (opc.precio * opc.cant).toLocaleString("es-AR") + " c/IVA";
+      if (tc) html += " ≈ USD " + precioUSD + " (TC $" + Math.round(tc).toLocaleString("es-AR") + ")";
+    }
     html += "<br><button class='btn-opcionales' style='margin-top:4px;' onclick='agregarOpcionalSYRA(" + itemId + ",\"" + opc.id + "\")'>+ Agregar</button>";
     html += "</div>";
   });
@@ -2748,12 +2752,13 @@ function agregarOpcionalSYRA(itemId, opcId) {
   const opc  = def.opcionales.find(function(o){ return o.id === opcId; });
   if (!opc) return;
 
-  // Precio sin IVA (el precio ya viene con IVA incluido desde AFIP/mercado)
-  const pSinIva = Math.round(opc.precio / 1.21);
+  // precioUSD: USD sin IVA por unidad. precio (pesos): viene con IVA incluido.
+  const enUSD = opc.precioUSD !== undefined;
+  const pSinIva = enUSD ? opc.precioUSD : Math.round(opc.precio / 1.21);
 
   presupuesto.push({
     marca: item.marca, lista: item.lista, vigencia: item.vigencia,
-    moneda: "Pesos", conIVA: false,
+    moneda: enUSD ? "USD" : "Pesos", conIVA: false,
     modelo: opc.label,
     desc: "Opcional p/" + item.modelo + " – IVA 21%",
     precio: pSinIva, qty: opc.cant,
