@@ -968,7 +968,7 @@ const PRODUCTOS = [
           { id:"ea8000_cubiertas", label:"2 Cubiertas 400/55x22,5", precio:867000, cant:2, defecto:false }
         ]
       },
-      { modelo:"Orgánica EA12000",                              desc:"12.000 lts – Rotores verticales – Llantas 550/60x22,5",                          precio:41600,
+      { modelo:"Orgánica EA12000",                              desc:"12.000 lts – Rotores verticales – Llantas 550/60x22,5",                          precio:42560, // actualizado 02/12/2026 (antes 41600)
         // Cubiertas: ref. BKT F648 550/45-22,5 20T lista Martolio 556 $1.320.593 c/IVA (13/08/2026) ÷ TC 1.515 = USD 720.40 + IVA 21% c/u
         opcionales:[
           { id:"ea12000_cubiertas", label:"2 Cubiertas 550/60x22,5", precioUSD:720.40, cant:2, defecto:false }
