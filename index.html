@@ -1167,7 +1167,8 @@ function calcularDescuentosNH() {
   const itemsNHtipo = presupuesto.filter(function(i){ return i.marca==="NEW HOLLAND" && !i.esOpcional; });
   const tipoNH = itemsNHtipo.length > 0 ? NH_LINEAS_PRODUCTO.getTipo(itemsNHtipo[0].modelo) : "tractores_chicos";
   const descBaseNH = NH_DESC_BASE_LINEA[tipoNH] !== undefined ? NH_DESC_BASE_LINEA[tipoNH] : 22;
-  const descExtraMax = Math.max(0, descBaseNH - NH_DESC_EXTRA_PISO);
+  // Heno & Forraje: el Descuento Base no se toca nunca (política Ferrero) → sin Desc. extra
+  const descExtraMax = (tipoNH === "heno_forraje") ? 0 : Math.max(0, descBaseNH - NH_DESC_EXTRA_PISO);
   const descExtraMaxEl = document.getElementById("nhDescExtraMax");
   if (descExtraMaxEl) descExtraMaxEl.textContent = descExtraMax;
   const descExtraInputEl = document.getElementById("nhDescExtra");
