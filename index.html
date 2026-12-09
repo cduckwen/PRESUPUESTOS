@@ -3570,6 +3570,79 @@ function calcularGerencia(){
   const _costoUsado2 = (costo + fleteTot) - _cobro2;
   return {marcasG:marcasG, costoBase:costoBase, descPago:costoBase-costo, markup:_gerMarkup, reventaCIva:reventaCIva, reventaNeto:reventaNeto, gananciaUsado:reventaNeto-_costoUsado2, rentab:(costo+fleteTot)>0 ? (reventaNeto-_costoUsado2)/(costo+fleteTot)*100 : 0, flete:fleteTot, cobrado:cobrado, ventaTot:ventaTot, costoTot:costoTot, tc:tc, real:real, listaCIva:listaCIva, ventaLista:ventaLista, filas:filas, excl:excl, venta:venta, costo:costo, margen:ventaTot-costoTot, hayUsado:hayUsado, usadoCIva:usadoCIva, usadoNeto:usadoNeto, cobro:cobro, costoUsado:costoTot-cobro};
 }
+// ═══ GERENCIA · NEW HOLLAND: costo Ferrero según cómo se le paga a CNH ═══
+// Costo = lista s/IVA × (1 − Descuento Base) × (1 − HOD1) × (1 − HOD2) de la línea con la que se le paga a CNH
+// (HOD de la línea = 18 pts de contado − recorte del boletín). Margen = precio al cliente neto − costo.
+var _gerNHLinea = '';
+var _gerNHReal = 0;
+const GER_NH_COMPRA = [
+  { id:"g_whole30", label:"Wholesale AG USD 30 días (recorte 0)", hod1:11, hod2:7 },
+  { id:"g_trade95", label:"Trade-in AG 95 días free (recorte 2)", hod1:11, hod2:5 },
+  { id:"g_trade180", label:"Trade-in AG 180 días free (recorte 4)", hod1:11, hod2:3 }
+];
+function gerSetNHLinea(v){ _gerNHLinea = v; renderGerencia(); }
+function gerSetNHReal(v){ _gerNHReal = parseFloat(String(v).replace(/\./g,'').replace(',','.'))||0; renderGerencia(); }
+function _gerNHHtml(fU, fP){
+  const items = presupuesto.filter(function(i){ return i.marca==="NEW HOLLAND" && !i.esOpcional; });
+  if (!items.length) return '';
+  const tc = getTipoCambio();
+  let listaS = 0;
+  items.forEach(function(it){
+    const b = (it.conIVA ? it.precio*(100/110.5) : it.precio) * it.qty;
+    listaS += it.moneda==='USD' ? b : (tc ? b/tc : 0);
+  });
+  const listaC = listaS*1.105;
+  const tipo = NH_LINEAS_PRODUCTO.getTipo(items[0].modelo);
+  const base = NH_DESC_BASE_LINEA[tipo] !== undefined ? NH_DESC_BASE_LINEA[tipo] : 22;
+  const lineas = GER_NH_COMPRA.concat(NH_LINEAS);
+  const selPlan = (document.getElementById('nhLinea')||{}).value || '';
+  if (!_gerNHLinea || !lineas.some(function(l){ return l.id===_gerNHLinea; })) _gerNHLinea = selPlan || 'cnh_contado';
+  const lp = lineas.find(function(l){ return l.id===_gerNHLinea; }) || lineas[0];
+  const h1 = lp.hod1||0, h2 = lp.hod2||0;
+  const tras = listaS*(1-base/100), costo = tras*(1-h1/100)*(1-h2/100);
+  // HOD y desc. extra dados al cliente (plan de cuotas en Condiciones NH)
+  const modoNH = !!(document.getElementById('rdoNH') && document.getElementById('rdoNH').checked);
+  const num = function(id){ const e=document.getElementById(id); return e ? (parseFloat(e.value)||0) : 0; };
+  const sinDesc = !!(document.getElementById('chkSinDescNH') && document.getElementById('chkSinDescNH').checked);
+  const d1 = (modoNH && !sinDesc) ? num('nhHod1Input') : 0, d2 = (modoNH && !sinDesc) ? num('nhHod2Input') : 0, dx = (modoNH && !sinDesc) ? num('nhDescExtra') : 0;
+  // Usado (mismos campos del presupuesto); el descuento se aplica sobre la diferencia nuevo − usado
+  const uv = parseFloat((document.getElementById('usadoValor')||{}).value)||0;
+  const um = (document.getElementById('usadoMoneda')||{}).value || 'USD';
+  const usadoC = uv>0 ? (um==='USD' ? uv : (tc ? uv/tc : 0)) : 0;
+  const dif = Math.max(listaC - usadoC, 0);
+  const descCli = dif*(1 - (1-d1/100)*(1-d2/100)*(1-dx/100));
+  let clienteC = listaC - descCli;
+  const esReal = _gerNHReal > 0;
+  if (esReal) clienteC = _gerNHReal;
+  const clienteS = clienteC/1.105;
+  const margen = clienteS - costo;
+  const pc = function(x,y){ return y>0 ? (x/y*100).toFixed(1).replace('.',',') : '0'; };
+  const opt = function(l){ return '<option value="'+l.id+'"'+(l.id===lp.id?' selected':'')+'>'+String(l.label).replace(/</g,'&lt;')+' — HOD '+(l.hod1||0)+'/'+(l.hod2||0)+'</option>'; };
+  const hodLinea = (1-(1-h1/100)*(1-h2/100))*100, hodDado = (1-(1-d1/100)*(1-d2/100))*100;
+  let h = '<div class="ger-card" style="border-left:4px solid #1f3864;"><h3>🚜 New Holland — costo Ferrero</h3>'+
+    '<div style="font-size:0.85rem;margin-bottom:8px;">¿Cómo se le paga a CNH? <select onchange="gerSetNHLinea(this.value)" style="max-width:100%;padding:5px;border:1.5px solid #bbb;border-radius:6px;">'+
+    '<optgroup label="Compra Ferrero (concesionario)">'+GER_NH_COMPRA.map(opt).join('')+'</optgroup>'+
+    '<optgroup label="Contado / condición de pago / CNH Capital / bancos">'+NH_LINEAS.map(opt).join('')+'</optgroup></select></div>'+
+    '<div style="font-size:0.85rem;margin-bottom:8px;">Precio final al cliente c/IVA (USD): <input type="text" inputmode="decimal" value="'+(esReal?String(_gerNHReal).replace('.',','):'')+'" placeholder="'+Math.round(listaC - descCli)+'" onchange="gerSetNHReal(this.value)" style="width:120px;padding:5px 7px;border:1.5px solid #bbb;border-radius:6px;"> <span style="color:#777;">Vacío = lista − HOD/desc. extra del plan NH.</span></div>'+
+    '<table class="ger-tbl">'+
+    '<tr><td>Lista NH s/IVA ('+items.length+' equipo'+(items.length>1?'s':'')+' · línea '+tipo.replace(/_/g,' ')+')</td><td>'+fU(listaS)+fP(listaS)+'</td></tr>'+
+    '<tr><td>− Descuento Base '+base+'%</td><td>'+fU(tras)+fP(tras)+'</td></tr>'+
+    '<tr><td>− HOD reconocido por CNH en esta línea ('+h1+'% / '+h2+'%)</td><td>− '+fU(tras-costo)+fP(tras-costo)+'</td></tr>'+
+    '<tr style="font-weight:700;background:#fff8e1"><td>👉 Costo Ferrero s/IVA</td><td>'+fU(costo)+fP(costo)+'</td></tr>'+
+    '<tr><td>Precio al cliente '+(esReal?'REAL ':'')+'c/IVA'+(esReal?'':' (HOD dado '+d1+'% / '+d2+'%'+(dx?' + extra '+dx+'%':'')+(usadoC>0?', sobre la diferencia con el usado':'')+')')+'</td><td>'+fU(clienteC)+fP(clienteC)+'</td></tr>'+
+    '<tr><td>Precio al cliente neto s/IVA</td><td>'+fU(clienteS)+fP(clienteS)+'</td></tr>'+
+    '<tr style="font-weight:700;background:#e8f5e9"><td>💰 Margen bruto NH</td><td>'+fU(margen)+fP(margen)+' ('+pc(margen,clienteS)+'% s/venta · '+pc(margen,listaS)+' pts s/lista)</td></tr>';
+  if (usadoC > 0) {
+    const usadoS = usadoC/1.105, cobro = clienteS - usadoS, costoU = costo - cobro;
+    h += '<tr><td>Usado tomado c/IVA (neto s/IVA 10,5%)</td><td>'+fU(usadoC)+' ('+fU(usadoS)+')</td></tr>'+
+      '<tr><td>Cobrás neto (venta − usado)</td><td>'+fU(cobro)+fP(cobro)+'</td></tr>'+
+      '<tr style="font-weight:700;background:#fff8e1"><td>👉 Costo real al que entra el usado (costo Ferrero − cobro)</td><td>'+fU(costoU)+fP(costoU)+'</td></tr>';
+  }
+  h += '</table>';
+  if (!esReal && hodDado > hodLinea + 0.01) h += '<div style="color:#b00;font-size:0.8rem;margin-top:6px;">⚠️ Al cliente se le da más HOD ('+hodDado.toFixed(1).replace('.',',')+'%) que el que reconoce CNH en esta línea ('+hodLinea.toFixed(1).replace('.',',')+'%): la diferencia sale del Descuento Base.</div>';
+  h += '<div style="font-size:0.74rem;color:#777;margin-top:6px;">Costo = lista × (1 − Base) × (1 − HOD1) × (1 − HOD2) de la línea que le paga a CNH. No incluye bonos (calendarización, programación, reposición, competitividad) ni flete. IVA 10,5%.</div></div>';
+  return h;
+}
 function renderGerencia(){
   const box = document.getElementById('gerView'); if (!box) return;
   if (!_gerOK) {
@@ -3582,6 +3655,8 @@ function renderGerencia(){
   let h = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 style="font-size:1.05rem;">🔒 Gerencia — análisis de costo</h2><span><button class="btn-opcionales" onclick="renderGerencia()">↻ Actualizar</button> <button class="btn-opcionales" onclick="gerSalir()">Bloquear</button></span></div>';
   if (!presupuesto.length) { box.innerHTML = h+'<div class="ger-card">No hay productos en el presupuesto.</div>'; return; }
   if (!r.tc) { box.innerHTML = h+'<div class="ger-card">Cargá el tipo de cambio en la pestaña Presupuesto.</div>'; return; }
+  const _nhH = _gerNHHtml(fU, fP);
+  if (!r.filas.length && _nhH) { box.innerHTML = h + _nhH; return; }
   h += '<div class="ger-card"><h3>Precio real de la operación</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:0.85rem;">'+
     'Total final c/IVA (USD): <input type="text" inputmode="decimal" value="'+(r.real>0?String(r.real).replace('.',','):'')+'" placeholder="'+Math.round(r.listaCIva)+'" onchange="gerSetReal(this.value)" style="width:120px;padding:5px 7px;border:1.5px solid #bbb;border-radius:6px;">'+
     '<label style="display:flex;align-items:center;gap:5px;"><input type="checkbox" '+(r.cobrado?'checked ':'')+'onchange="gerSetFlete(this.checked)"> Flete cobrado al cliente</label><span style="color:#777;">Según lista: '+fU(r.listaCIva)+'. Vacío = usa el precio del presupuesto.</span></div>'+
@@ -3618,6 +3693,7 @@ function renderGerencia(){
     '<tr style="font-weight:700;background:#e8f5e9"><td>📈 Rentabilidad sobre el capital (ganancia ÷ costo + flete del nuevo)</td><td>'+r.rentab.toFixed(1).replace('.',',')+'%</td></tr>'+
     '</table><div style="font-size:0.74rem;color:#777;margin-top:8px;">Si el costo al que entra es negativo, el cobro ya supera el costo del equipo. Todo sobre valores sin IVA y sin flete.</div></div>';
   }
+  h += _nhH;
   h += '<div class="ger-card"><h3>Detalle por línea</h3><table class="ger-tbl"><tr><th>Ítem</th><th>Venta neta</th><th>Costo %</th><th>Costo</th></tr>';
   r.filas.forEach(function(f){ h += '<tr><td>'+f.nombre.replace(/</g,'&lt;')+'</td><td>'+fU(f.venta)+'</td><td>'+(f.factor*100).toFixed(2).replace('.',',').replace(/,00$/,'')+'%</td><td>'+fU(f.costo)+'</td></tr>'; });
   h += '</table>'+(r.excl.length?'<div style="font-size:0.74rem;color:#b45000;margin-top:6px;">Sin costo cargado (excluidos): '+r.excl.join(', ')+'</div>':'')+'</div>';
