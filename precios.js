@@ -1696,7 +1696,7 @@ const NH_LINEAS = [
   { id:"cnh_whole90",  label:"Wholesale - 90D (LTV 100%)",  banco:"CNH - Condición de Pago", plazo:"90dias", tna:0, moneda:"USD", hod1:11, hod2:4 },
   { id:"cnh_whole180", label:"Wholesale - 180D (LTV 100%)", banco:"CNH - Condición de Pago", plazo:"180dias", tna:0, moneda:"USD", hod1:11, hod2:1,
     naLineas:["tractores_chicos","tractores_t7t8","pulverizadores","cosechadoras_cana"] },
-  // ── CNHI Capital (Boletín N°03 - Julio 2026) ───────────────────
+  // ── CNHI Capital (Boletín N°03 - Julio 2026; nuevos 3,9/4,9/6,9 confirmados 09/12/2026) ───────────────────
   { id:"cnhi_st_1",     label:"CNHI Capital – ST USD S/Gastos-S/Seguro (Mutuo) 1 año TNA 0%",     banco:"CNHI Capital", plazo:1, tna:0,    moneda:"USD", hod1:8,  hod2:0 },
   { id:"cnhi_st_2",     label:"CNHI Capital – ST USD S/Gastos-S/Seguro (Mutuo) 2 años TNA 0%",    banco:"CNHI Capital", plazo:2, tna:0,    moneda:"USD", hod1:12, hod2:0 },
   { id:"cnhi_lt_3",     label:"CNHI Capital – LT USD 3 años TNA 3,9%",  banco:"CNHI Capital", plazo:3, tna:3.9,  moneda:"USD", hod1:7,  hod2:0 },
@@ -1710,47 +1710,66 @@ const NH_LINEAS = [
   { id:"cnhi_pch11_15", label:"CNHI Capital – PCH 11 Cheques Mensuales TNA 15%", banco:"CNHI Capital", plazo:"cheques", tna:15, moneda:"USD", hod1:9,  hod2:0 },
   { id:"cnhi_pch180_0", label:"CNHI Capital – PCH 180/360 TNA 0%",  banco:"CNHI Capital", plazo:"cheques", tna:0,  moneda:"USD", hod1:18, hod2:0 },
   { id:"cnhi_pch180_15",label:"CNHI Capital – PCH 180/360 TNA 15%", banco:"CNHI Capital", plazo:"cheques", tna:15, moneda:"USD", hod1:13, hod2:0 },
-  // ── Santander ────────────────────────────────────────────────
-  { id:"sant_a_3", label:"Santander – Opción A (1er cuota anualizada) 3 años TNA 3%", banco:"Santander", plazo:3, tna:3, moneda:"USD", hod1:11, hod2:0 },
-  { id:"sant_a_4", label:"Santander – Opción A (1er cuota anualizada) 4 años TNA 4%", banco:"Santander", plazo:4, tna:4, moneda:"USD", hod1:11, hod2:0 },
-  { id:"sant_a_5", label:"Santander – Opción A (1er cuota anualizada) 5 años TNA 5%", banco:"Santander", plazo:5, tna:5, moneda:"USD", hod1:11, hod2:0 },
-  { id:"sant_a_6", label:"Santander – Opción A (1er cuota anualizada) 6 años TNA 6%", banco:"Santander", plazo:6, tna:6, moneda:"USD", hod1:11, hod2:4 },
-  { id:"sant_b_3", label:"Santander – Opción B (1er cuota anualizada) 3 años TNA 5,25%", banco:"Santander", plazo:3, tna:5.25, moneda:"USD", hod1:11, hod2:4 },
-  { id:"sant_b_4", label:"Santander – Opción B (1er cuota anualizada) 4 años TNA 6,5%",  banco:"Santander", plazo:4, tna:6.5,  moneda:"USD", hod1:11, hod2:4 },
-  { id:"sant_b_5", label:"Santander – Opción B (1er cuota anualizada) 5 años TNA 7%",    banco:"Santander", plazo:5, tna:7,    moneda:"USD", hod1:11, hod2:4 },
-  { id:"sant_b_6", label:"Santander – Opción B (1er cuota anualizada) 6 años TNA 8%",    banco:"Santander", plazo:6, tna:8,    moneda:"USD", hod1:11, hod2:4 },
-  // ── BNA ──────────────────────────────────────────────────────
-  { id:"bna_r827", label:"BNA – Prendario ARS Con Subsidio R827 5 años TNA 18%", banco:"BNA", plazo:5, tna:18,  moneda:"ARS", hod1:7,  hod2:0 },
-  { id:"bna_r810", label:"BNA – Extra Convenio R810 5 años TNA 6,5%",            banco:"BNA", plazo:5, tna:6.5, moneda:"ARS", hod1:11, hod2:7 },
-  // ── BBVA ─────────────────────────────────────────────────────
-  { id:"bbva_ars_4",  label:"BBVA – Prendario ARS Con Subsidio (L30/6) 4 años TNA 21,5%", banco:"BBVA", plazo:4, tna:21.5, moneda:"ARS", hod1:8, hod2:0 },
-  { id:"bbva_usd_3",  label:"BBVA – Prendario USD Con Subsidio (L30/6) 3 años TNA 1%",    banco:"BBVA", plazo:3, tna:1,    moneda:"USD", hod1:9, hod2:0 },
-  { id:"bbva_usd_4",  label:"BBVA – Prendario USD Con Subsidio (L30/6) 4 años TNA 3%",    banco:"BBVA", plazo:4, tna:3,    moneda:"USD", hod1:9, hod2:0 },
-  { id:"bbva_usd_5",  label:"BBVA – Prendario USD Con Subsidio (L30/6) 5 años TNA 5%",    banco:"BBVA", plazo:5, tna:5,    moneda:"USD", hod1:9, hod2:0 },
-  // ── Bancor ───────────────────────────────────────────────────
-  { id:"bancor_ars_4", label:"Bancor – Prendario ARS Con Subsidio 4 años TNA 14%", banco:"Bancor", plazo:4, tna:14, moneda:"ARS", hod1:7, hod2:0 },
-  // ── Bersa/NBSF ───────────────────────────────────────────────
-  { id:"bersa_usd_3", label:"Bersa/NBSF – Prendario USD Con Subsidio 3 años TNA 4%",   banco:"Bersa/NBSF", plazo:3, tna:4,   moneda:"USD", hod1:11, hod2:0 },
-  { id:"bersa_usd_4", label:"Bersa/NBSF – Prendario USD Con Subsidio 4 años TNA 5,5%", banco:"Bersa/NBSF", plazo:4, tna:5.5, moneda:"USD", hod1:11, hod2:0 },
-  // ── Credicoop ────────────────────────────────────────────────
-  { id:"credi_usd_3",  label:"Credicoop – Prendario USD Con Subsidio 3 años TNA 2%",  banco:"Credicoop", plazo:3, tna:2,  moneda:"USD", hod1:11, hod2:0 },
-  { id:"credi_usd_4",  label:"Credicoop – Prendario USD Con Subsidio 4 años TNA 4%",  banco:"Credicoop", plazo:4, tna:4,  moneda:"USD", hod1:11, hod2:0 },
-  { id:"credi_ars_3",  label:"Credicoop – Prendario ARS Con Subsidio 3 años TNA 22%", banco:"Credicoop", plazo:3, tna:22, moneda:"ARS", hod1:11, hod2:0 },
-  // ── Galicia ──────────────────────────────────────────────────
-  { id:"gal_usd_3", label:"Galicia – Prendario USD Con Subsidio 3 años TNA 4,5%",  banco:"Galicia", plazo:3, tna:4.5,  moneda:"USD", hod1:11, hod2:0 },
-  { id:"gal_usd_4", label:"Galicia – Prendario USD Con Subsidio 4 años TNA 5,25%", banco:"Galicia", plazo:4, tna:5.25, moneda:"USD", hod1:11, hod2:0 },
+  // CNH Capital USADOS (aviso CNH 09/12/2026: bajó 1 pto) — sin HOD (usado no lleva descuento de lista)
+  { id:"cnhi_usado_4", label:"CNHI Capital – USADOS USD 4 años TNA 8%", banco:"CNHI Capital", plazo:4, tna:8, moneda:"USD", hod1:0, hod2:0 },
+  { id:"cnhi_usado_5", label:"CNHI Capital – USADOS USD 5 años TNA 9%", banco:"CNHI Capital", plazo:5, tna:9, moneda:"USD", hod1:0, hod2:0 },
+  // ── Bancos — CNH Capital Vendors HHFF DICIEMBRE 2026 ────────────────────────
+  // C/S = con subsidio · S/S = sin subsidio · % financiado s/ precio c/IVA (Credicoop s/IVA)
+  // HOD: el cuadro Vendors no trae HOD. Líneas que siguen igual conservan el HOD del boletín de julio;
+  // líneas C/S nuevas toman el HOD del mismo banco; líneas S/S y leasing = Extra Convenio (11/7).
+  // Confirmar con el Boletín Comercial CNH de diciembre.
+  // ── Santander (Alianza) ──────────────────────────────────────
+  { id:"sant_uva_1", label:"Santander – ARS UVA C/S 1 año TNA 11,9% (financia 90%)", banco:"Santander", plazo:1, tna:11.9, moneda:"ARS", hod1:11, hod2:0 },
+  { id:"sant_ars_3", label:"Santander – Prendario ARS C/S 3 años TNA 25,5% (70%)", banco:"Santander", plazo:3, tna:25.5, moneda:"ARS", hod1:11, hod2:0 },
+  { id:"sant_ars_4", label:"Santander – Prendario ARS C/S 4 años TNA 26,75% (70%)", banco:"Santander", plazo:4, tna:26.75, moneda:"ARS", hod1:11, hod2:0 },
+  { id:"sant_ars_5", label:"Santander – Prendario ARS C/S 5 años TNA 27,5% (70%)", banco:"Santander", plazo:5, tna:27.5, moneda:"ARS", hod1:11, hod2:0 },
+  { id:"sant_ars_6", label:"Santander – Prendario ARS C/S 6 años TNA 28,5% (70%)", banco:"Santander", plazo:6, tna:28.5, moneda:"ARS", hod1:11, hod2:0 },
+  { id:"sant_a_3", label:"Santander – Prendario USD C/S 3 años TNA 3% (70%)", banco:"Santander", plazo:3, tna:3, moneda:"USD", hod1:11, hod2:0 },
+  { id:"sant_a_4", label:"Santander – Prendario USD C/S 4 años TNA 4% (70%)", banco:"Santander", plazo:4, tna:4, moneda:"USD", hod1:11, hod2:0 },
+  { id:"sant_a_5", label:"Santander – Prendario USD C/S 5 años TNA 5% (70%)", banco:"Santander", plazo:5, tna:5, moneda:"USD", hod1:11, hod2:0 },
+  { id:"sant_a_6", label:"Santander – Prendario USD C/S 6 años TNA 6% (70%)", banco:"Santander", plazo:6, tna:6, moneda:"USD", hod1:11, hod2:4 },
+  { id:"sant_ss_3", label:"Santander – Prendario USD S/S 3 años TNA 7,9% (90%)", banco:"Santander", plazo:3, tna:7.9, moneda:"USD", hod1:11, hod2:7 },
+  { id:"sant_ss_4", label:"Santander – Prendario USD S/S 4 años TNA 8,5% (90%)", banco:"Santander", plazo:4, tna:8.5, moneda:"USD", hod1:11, hod2:7 },
+  { id:"sant_ss_5", label:"Santander – Prendario USD S/S 5 años TNA 9% (90%)", banco:"Santander", plazo:5, tna:9, moneda:"USD", hod1:11, hod2:7 },
+  { id:"sant_ss_6", label:"Santander – Prendario USD S/S 6 años TNA 9,5% (90%)", banco:"Santander", plazo:6, tna:9.5, moneda:"USD", hod1:11, hod2:7 },
+  { id:"sant_expo_3", label:"Santander – Prendario USD C/S Exportadores 3 años TNA 3,9% (70%)", banco:"Santander", plazo:3, tna:3.9, moneda:"USD", hod1:11, hod2:0 },
+  { id:"sant_expo_4", label:"Santander – Prendario USD C/S Exportadores 4 años TNA 4,9% (70%)", banco:"Santander", plazo:4, tna:4.9, moneda:"USD", hod1:11, hod2:0 },
+  { id:"sant_expo_5", label:"Santander – Prendario USD C/S Exportadores 5 años TNA 6,9% (70%)", banco:"Santander", plazo:5, tna:6.9, moneda:"USD", hod1:11, hod2:0 },
+  // ── BNA (operar por cuenta BNA Conecta del concesionario) ─────
+  { id:"bna_r706", label:"BNA – Prendario ARS C/S Regl. 706 4 años TNA 29% (financia 100%)", banco:"BNA", plazo:4, tna:29, moneda:"ARS", hod1:7, hod2:0 },
+  { id:"bna_r810", label:"BNA – Prendario USD C/S Regl. 810 4 años TNA 5,75% (financia 100%)", banco:"BNA", plazo:4, tna:5.75, moneda:"USD", hod1:11, hod2:7 },
   // ── Bapro ────────────────────────────────────────────────────
-  { id:"bapro_ars_3", label:"Bapro – Prendario ARS Con Subsidio 3 años TNA 28,5%", banco:"Bapro", plazo:3, tna:28.5, moneda:"ARS", hod1:6, hod2:0 },
-  { id:"bapro_ars_4", label:"Bapro – Prendario ARS Con Subsidio 4 años TNA 29,5%", banco:"Bapro", plazo:4, tna:29.5, moneda:"ARS", hod1:6, hod2:0 },
-  { id:"bapro_usd_3", label:"Bapro – Prendario USD Con Subsidio 3 años TNA 1%",    banco:"Bapro", plazo:3, tna:1,    moneda:"USD", hod1:6, hod2:0 },
-  { id:"bapro_usd_4", label:"Bapro – Prendario USD Con Subsidio 4 años TNA 2,5%",  banco:"Bapro", plazo:4, tna:2.5,  moneda:"USD", hod1:6, hod2:0 },
-  // ── La Pampa ─────────────────────────────────────────────────
-  { id:"lapampa_ars_3", label:"La Pampa – Prendario ARS Con Subsidio 3 años TNA 35%", banco:"La Pampa", plazo:3, tna:35, moneda:"ARS", hod1:8, hod2:0 },
-  // ── Macro ────────────────────────────────────────────────────
-  { id:"macro_usd_3", label:"Macro – Prendario USD Con Subsidio 3 años TNA 4,5%", banco:"Macro", plazo:3, tna:4.5, moneda:"USD", hod1:10, hod2:0 },
-  { id:"macro_usd_4", label:"Macro – Prendario USD Con Subsidio 4 años TNA 9,5%", banco:"Macro", plazo:4, tna:9.5, moneda:"USD", hod1:10, hod2:0 },
-  // ── Patagonia ────────────────────────────────────────────────
-  { id:"pat_usd_3", label:"Patagonia – Prendario USD Con Subsidio 3 años TNA 3,75%", banco:"Patagonia", plazo:3, tna:3.75, moneda:"USD", hod1:10, hod2:0 },
+  { id:"bapro_ars_4", label:"Bapro – Prendario ARS C/S 4 años TNA 29% (financia 100%)", banco:"Bapro", plazo:4, tna:29, moneda:"ARS", hod1:6, hod2:0 },
+  { id:"bapro_usd_4", label:"Bapro – Prendario USD C/S 4 años TNA 5% (financia 100%)", banco:"Bapro", plazo:4, tna:5, moneda:"USD", hod1:6, hod2:0 },
+  // ── Bancor ───────────────────────────────────────────────────
+  { id:"bancor_ars_5", label:"Bancor – Prendario ARS C/S 5 años TNA 26% (70%)", banco:"Bancor", plazo:5, tna:26, moneda:"ARS", hod1:7, hod2:0 },
+  { id:"bancor_usd_3", label:"Bancor – Prendario USD C/S 3 años TNA 3% (70%)", banco:"Bancor", plazo:3, tna:3, moneda:"USD", hod1:7, hod2:0 },
+  { id:"bancor_usd_4", label:"Bancor – Prendario USD C/S 4 años TNA 4% (70%)", banco:"Bancor", plazo:4, tna:4, moneda:"USD", hod1:7, hod2:0 },
+  // ── Entre Ríos / Santa Fe (Bersa/NBSF) ───────────────────────
+  { id:"bersa_usd_2", label:"Entre Ríos / Santa Fe – Prendario USD C/S 2 años TNA 2,5% (70%)", banco:"Bersa/NBSF", plazo:2, tna:2.5, moneda:"USD", hod1:11, hod2:0 },
+  { id:"bersa_usd_3", label:"Entre Ríos / Santa Fe – Prendario USD C/S 3 años TNA 4% (70%)", banco:"Bersa/NBSF", plazo:3, tna:4, moneda:"USD", hod1:11, hod2:0 },
+  { id:"bersa_usd_4", label:"Entre Ríos / Santa Fe – Prendario USD C/S 4 años TNA 5,5% (70%)", banco:"Bersa/NBSF", plazo:4, tna:5.5, moneda:"USD", hod1:11, hod2:0 },
+  // ── Credicoop (% financiado SIN IVA) ─────────────────────────
+  { id:"credi_ars_3", label:"Credicoop – Prendario ARS C/S 3 años TNA 30% (80% s/IVA · 2% gastos)", banco:"Credicoop", plazo:3, tna:30, moneda:"ARS", hod1:11, hod2:0 },
+  { id:"credi_usd_3", label:"Credicoop – Prendario USD C/S 3 años TNA 2% (70% s/IVA)", banco:"Credicoop", plazo:3, tna:2, moneda:"USD", hod1:11, hod2:0 },
+  { id:"credi_usd_4", label:"Credicoop – Prendario USD C/S 4 años TNA 4% (70% s/IVA)", banco:"Credicoop", plazo:4, tna:4, moneda:"USD", hod1:11, hod2:0 },
+  // ── Galicia ──────────────────────────────────────────────────
+  { id:"gal_ars_3", label:"Galicia – Prendario ARS C/S 3 años TNA 26,5% (70%)", banco:"Galicia", plazo:3, tna:26.5, moneda:"ARS", hod1:11, hod2:0 },
+  { id:"gal_ars_4", label:"Galicia – Prendario ARS C/S 4 años TNA 26,75% (70%)", banco:"Galicia", plazo:4, tna:26.75, moneda:"ARS", hod1:11, hod2:0 },
+  { id:"gal_ars_5", label:"Galicia – Prendario ARS S/S 5 años TNA 34% (70%)", banco:"Galicia", plazo:5, tna:34, moneda:"ARS", hod1:11, hod2:7 },
+  { id:"gal_usd_3", label:"Galicia – Prendario USD C/S 3 años TNA 4,5% (70%)", banco:"Galicia", plazo:3, tna:4.5, moneda:"USD", hod1:11, hod2:0 },
+  { id:"gal_usd_4", label:"Galicia – Prendario USD C/S 4 años TNA 5,25% (70%)", banco:"Galicia", plazo:4, tna:5.25, moneda:"USD", hod1:11, hod2:0 },
+  { id:"gal_ss_3", label:"Galicia – Prendario USD S/S 3 años TNA 8,5% (70%)", banco:"Galicia", plazo:3, tna:8.5, moneda:"USD", hod1:11, hod2:7 },
+  { id:"gal_ss_4", label:"Galicia – Prendario USD S/S 4 años TNA 8,75% (70%)", banco:"Galicia", plazo:4, tna:8.75, moneda:"USD", hod1:11, hod2:7 },
+  { id:"gal_ss_5", label:"Galicia – Prendario USD S/S 5 años TNA 9% (70%)", banco:"Galicia", plazo:5, tna:9, moneda:"USD", hod1:11, hod2:7 },
+  // ── Patagonia (0,5% gastos de originación) ───────────────────
+  { id:"pat_ars_2", label:"Patagonia – Prendario ARS C/S 2 años TNA 22% (70% · 0,5% gastos)", banco:"Patagonia", plazo:2, tna:22, moneda:"ARS", hod1:10, hod2:0 },
+  { id:"pat_ars_3", label:"Patagonia – Prendario ARS C/S 3 años TNA 26% (70% · 0,5% gastos)", banco:"Patagonia", plazo:3, tna:26, moneda:"ARS", hod1:10, hod2:0 },
+  { id:"pat_ars_5", label:"Patagonia – Prendario ARS C/S 5 años TNA 28% (70% · 0,5% gastos)", banco:"Patagonia", plazo:5, tna:28, moneda:"ARS", hod1:10, hod2:0 },
+  { id:"pat_usd_3", label:"Patagonia – Prendario USD C/S 3 años TNA 5,5% (70% · 0,5% gastos)", banco:"Patagonia", plazo:3, tna:5.5, moneda:"USD", hod1:10, hod2:0 },
+  { id:"pat_usd_4", label:"Patagonia – Prendario USD C/S 4 años TNA 6,25% (70% · 0,5% gastos)", banco:"Patagonia", plazo:4, tna:6.25, moneda:"USD", hod1:10, hod2:0 },
+  // ── BICE ─────────────────────────────────────────────────────
+  { id:"bice_leasing_4", label:"BICE – Leasing ARS S/S 4 años TNA 30% (financia 100%)", banco:"BICE", plazo:4, tna:30, moneda:"ARS", hod1:11, hod2:7 },
 ];
 
 // Descuento Base por línea de producto (Boletín CNH Junio 2026) — usado solo para
