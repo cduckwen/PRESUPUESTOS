@@ -754,7 +754,7 @@ const PRODUCTOS = [
   },
 
   // ─── GROSSPAL ─────────────────────────────────────────────
-  { marca:"GROSSPAL", lista:"V-2025", vigencia:"04/08/2025", moneda:"USD", conIVA:false, tcFabrica:1150, // lista siempre en USD; Grosspal factura con TC propio $1.150 (avisan cuando cambia)
+  { marca:"GROSSPAL", lista:"V-2025", vigencia:"04/08/2025", moneda:"USD", conIVA:false, tcFabrica:1200, // lista siempre en USD; Grosspal factura con TC propio $1.200 desde 15/12/2026 (antes $1.150; avisan cuando cambia)
     condiciones:"Op.1 Contado (0-30 dias): -10%-5%. Op.2 (0-30-60-90): -10%. Op.3 (0-30-60-90-120): -5%. Op.4 (0-30-60-90-120-150): Neto. Credito bancario (Bco. Cordoba y Bco. Nacion): solo -10%; Bco. Macro sujeto al credito otorgado; creditos en dolares consultar.",
     items:[
       // PASTURAS – DESMALEZADORAS
