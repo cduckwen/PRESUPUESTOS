@@ -703,12 +703,12 @@ const PRODUCTOS = [
     condiciones:"Precios + IVA 10,5%. Fábrica en La Francia (Córdoba). Formas de pago: a convenir (consultar).",
     items:[
       { modelo:"M-2250/125 (650B)", desc:"Rolo triturador de rastrojos 2,25 m · cuchillas intercaladas · llantas 8,25x22,5 p/cubiertas 295x22,5 (sin cubiertas)", precio:25319000 },
-      { modelo:"M-3000/75 (649A)",  desc:"Rolo triturador de rastrojos 3,00 m · cuchillas intercaladas · llantas 750x16 (sin cubiertas)", precio:15607000 },
+      { modelo:"M-3000/75 (649A)",  desc:"Rolo triturador de rastrojos 3,00 m · cuchillas intercaladas · llantas 750x16 p/cubiertas 7.50-16 (sin cubiertas)", precio:15607000 },
       { modelo:"M-3000/117 (649B)", desc:"Rolo triturador de rastrojos 3,00 m · cuchillas intercaladas · llantas 8,25x22,5 p/cubiertas 295x22,5 (sin cubiertas)", precio:22304000 },
       { modelo:"M-4500/75 (641B)",  desc:"Rolo triturador de rastrojos plegable 4,50 m · cuchillas intercaladas · llantas 8,25x22,5 p/cubiertas 295x22,5 (sin cubiertas)", precio:34120000 },
       { modelo:"M-4500/117 (643B)", desc:"Rolo triturador de rastrojos plegable 4,50 m · cuchillas intercaladas · INCLUYE 2 cubiertas alta flotación 400x60x15,5 18T", precio:44415000 },
       { modelo:"M-6000/75 (642B)",  desc:"Rolo triturador de rastrojos plegable 6,00 m · cuchillas intercaladas · llantas 8,25x22,5 p/cubiertas 295x22,5 (sin cubiertas)", precio:41544000 },
-      { modelo:"M-6000/75 c/cajón sembrador (642M)", desc:"Rolo triturador de rastrojos plegable 6,00 m · cuchillas intercaladas · cajón sembrador 1.000 L · llantas 8,25x22,5 (sin cubiertas)", precio:57129000 },
+      { modelo:"M-6000/75 c/cajón sembrador (642M)", desc:"Rolo triturador de rastrojos plegable 6,00 m · cuchillas intercaladas · cajón sembrador 1.000 L · llantas 8,25x22,5 p/cubiertas 295x22,5 (sin cubiertas)", precio:57129000 },
       { modelo:"M-7500/75 (644)",   desc:"Rolo triturador de rastrojos plegable 7,50 m · cuchillas intercaladas · INCLUYE 2 cubiertas alta flotación 400x60x15,5 18T", precio:52455000 },
       { modelo:"M-9000/75 Euro (645)", desc:"Rolo triturador de rastrojos plegable 9,00 m · cuchillas intercaladas · llantas 13x15,5 p/cubiertas 400x60x15,5 + 4 llantas 750x16 (sin cubiertas)", precio:63931000 },
     ]
