@@ -1471,7 +1471,7 @@ const FLETES = {
   "AGROAR":    null,
   "ACEPLA":    null,
   "EL PATO":   { costo: 660, moneda: "USD" },
-  "SECMAN":    { costo: 857, moneda: "USD" }, // La Francia→T. Lauquen 596 km × $6.500 + IVA 21% = $4.687.540 ÷ $1.650 = USD 2.841 carretón ÷ 3 = USD 947 c/IVA (857 + 10,5%) — 16/12/2026
+  "SECMAN":    { costo: 1100, moneda: "USD" }, // por rolo, + IVA 10,5% como el resto de la tabla (definido por Charlie 16/12/2026)
   "GROSSPAL":  null,
 };
 
