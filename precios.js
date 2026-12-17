@@ -1068,28 +1068,28 @@ const PRODUCTOS = [
   },
 
   // ─── YINENG ────────────────────────────────────────────────
-  { marca:"YINENG", lista:"2026", vigencia:"2026", moneda:"USD", conIVA:true,
-    condiciones:"Contado (0-30 días): -12%. Valores (0-120 días): precio lista. Valores (0-330 días): +10%.",
+  { marca:"YINENG", lista:"Importados 12/2026", vigencia:"17/12/2026", moneda:"USD", conIVA:true,
+    condiciones:"Contado (0-30 días): -20%. Valores 0-120 días: cargadoras -17,4%, retropala -15%. 12 cheques (0-330 días): precio lista.",
     items:[
-      { modelo:"YN935G", desc:"Cargadora frontal", precio:75140 },
-      { modelo:"YN938G", desc:"Cargadora frontal", precio:78455 },
-      { modelo:"YN928D", desc:"Cargadora frontal", precio:37570 },
-      { modelo:"YN930D", desc:"Cargadora frontal", precio:44200 },
-      { modelo:"YN958G", desc:"Cargadora frontal 5 tn – balde 3 m3", precio:121550 },
-      { modelo:"YN928EN", desc:"Cargadora frontal", precio:30940 },
-      { modelo:"YN936EN", desc:"Cargadora frontal", precio:35360 },
-      { modelo:"YN9358G", desc:"Cargadora frontal", precio:91297 },
-      { modelo:"YN939EN", desc:"Cargadora frontal", precio:39780 },
-      { modelo:"WZ30-25", desc:"Retropala", precio:81000 }
+      { modelo:"YN935G", desc:"Cargadora frontal", precio:90919 },
+      { modelo:"YN938G", desc:"Cargadora frontal", precio:94931 },
+      { modelo:"YN928D", desc:"Cargadora frontal", precio:45460 },
+      { modelo:"YN930D", desc:"Cargadora frontal", precio:53482 },
+      { modelo:"YN958G", desc:"Cargadora frontal 5 tn – balde 3 m3", precio:147076 },
+      { modelo:"YN928EN", desc:"Cargadora frontal", precio:37437 },
+      { modelo:"YN936EN", desc:"Cargadora frontal", precio:42786 },
+      { modelo:"YN9358G", desc:"Cargadora frontal", precio:110469 },
+      { modelo:"YN939EN", desc:"Cargadora frontal", precio:48134 },
+      { modelo:"WZ30-25", desc:"Retropala", precio:90000 }
     ]
   },
 
   // ─── TEU ────────────────────────────────────────────────────
-  { marca:"TEU", lista:"2026", vigencia:"2026", moneda:"USD", conIVA:true,
-    condiciones:"Contado (0-30 días): -12%. Valores (0-120 días): precio lista. Valores (0-330 días): +10%.",
+  { marca:"TEU", lista:"Importados 12/2026", vigencia:"17/12/2026", moneda:"USD", conIVA:true,
+    condiciones:"Contado (0-30 días): -20%. Valores 0-120 días: -15%. 12 cheques (0-330 días): precio lista.",
     items:[
-      { modelo:"FD25T", desc:"Autoelevador", precio:24500 },
-      { modelo:"FR4WD35", desc:"Autoelevador 4x4", precio:43568 }
+      { modelo:"FD25T", desc:"Autoelevador", precio:28800 },
+      { modelo:"FR4WD35", desc:"Autoelevador 4x4", precio:46847 }
     ]
   },
 
