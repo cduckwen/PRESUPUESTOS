@@ -1081,7 +1081,8 @@ const PRODUCTOS = [
       { modelo:"YN936EN", desc:"Cargadora frontal", precio:42786, cond:"Contado (0-30 días): -20%. Valores 0-120 días: -17%. 12 cheques (0-330 días): precio lista." },
       { modelo:"YN9358G", desc:"Cargadora frontal", precio:110469, cond:"Contado (0-30 días): -20%. Valores 0-120 días: -17%. 12 cheques (0-330 días): precio lista." },
       { modelo:"YN939EN", desc:"Cargadora frontal", precio:48134, cond:"Contado (0-30 días): -20%. Valores 0-120 días: -17%. 12 cheques (0-330 días): precio lista." },
-      { modelo:"WZ30-25", desc:"Retropala", precio:90000, cond:"Contado (0-30 días): -20%. Valores 0-120 días: -15%. 12 cheques (0-330 días): precio lista." }
+      { modelo:"WZ30-25", desc:"Retropala – motor Yuchai 75 kW (100 HP), joystick, A/A, cabina de lujo", precio:90000, cond:"Contado (0-30 días): -20%. Valores 0-120 días: -15%. 12 cheques (0-330 días): precio lista." },
+      { modelo:"WZ30-25 Cummins", desc:"Retropala – motor Cummins 4BTA3.9 74 kW (99 HP), transmisión y ejes Carraro (Italia), joystick, A/A, cabina de lujo", precio:99000, cond:"Contado (0-30 días): -20%. Valores 0-120 días: -15%. 12 cheques (0-330 días): precio lista." }
     ]
   },
 
