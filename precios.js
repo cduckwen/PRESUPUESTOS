@@ -1076,6 +1076,7 @@ const PRODUCTOS = [
       { modelo:"YN928D", desc:"Cargadora frontal", precio:45460, cond:"Contado (0-30 días): -20%. Valores 0-120 días: -17%. 12 cheques (0-330 días): precio lista." },
       { modelo:"YN930D", desc:"Cargadora frontal", precio:53482, cond:"Contado (0-30 días): -20%. Valores 0-120 días: -17%. 12 cheques (0-330 días): precio lista." },
       { modelo:"YN958G", desc:"Cargadora frontal 5 tn – balde 3 m3", precio:147076, cond:"Contado (0-30 días): -20%. Valores 0-120 días: -17%. 12 cheques (0-330 días): precio lista." },
+      { modelo:"YN959G", desc:"Cargadora frontal 5 tn – caja eléctrica WG180", precio:147076, cond:"Contado (0-30 días): -20%. Valores 0-120 días: -17%. 12 cheques (0-330 días): precio lista." },
       { modelo:"YN928EN", desc:"Cargadora frontal", precio:37437, cond:"Contado (0-30 días): -20%. Valores 0-120 días: -17%. 12 cheques (0-330 días): precio lista." },
       { modelo:"YN936EN", desc:"Cargadora frontal", precio:42786, cond:"Contado (0-30 días): -20%. Valores 0-120 días: -17%. 12 cheques (0-330 días): precio lista." },
       { modelo:"YN9358G", desc:"Cargadora frontal", precio:110469, cond:"Contado (0-30 días): -20%. Valores 0-120 días: -17%. 12 cheques (0-330 días): precio lista." },
