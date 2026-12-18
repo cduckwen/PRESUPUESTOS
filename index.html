@@ -3656,6 +3656,47 @@ function _gerNHHtml(fU, fP){
   h += '<div style="font-size:0.74rem;color:#777;margin-top:6px;">Costo = lista × (1 − Base) × (1 − HOD1) × (1 − HOD2) de la línea que le paga a CNH. No incluye bonos (calendarización, programación, reposición, competitividad) ni flete. IVA 10,5%.</div></div>';
   return h;
 }
+function gerTextoResumen(){
+  const r = calcularGerencia();
+  if (!r.filas.length || !r.tc) return '';
+  const u = function(v){ return 'USD '+Math.round(v).toLocaleString('es-AR'); };
+  const p = function(v){ return v.toFixed(1).replace('.',',').replace(/,0$/,''); };
+  const L = [];
+  const eq = presupuesto.filter(function(i){ return i.marca!=='NEW HOLLAND' && !i.esDron && !i.esOpcional; });
+  const titulo = eq.map(function(i){ return (i.qty>1?i.qty+' x ':'')+i.modelo; }).join(' + ');
+  L.push(titulo + (r.marcasG.length ? ' – '+r.marcasG.map(function(m){ return m.charAt(0)+m.slice(1).toLowerCase(); }).join(' / ') : ''));
+  if (r.filas.length > 1) r.filas.forEach(function(f){ L.push('• '+f.nombre+': lista '+u(f.venta)+' + IVA'); });
+  L.push('Lista: '+u(r.ventaLista)+' + IVA');
+  const bonif = r.ventaLista>0 ? (1 - r.costoBase/r.ventaLista)*100 : 0;
+  L.push('Bonificación fábrica: '+p(bonif)+'%');
+  if (r.descPago > 0.005) { L.push('Costo: '+u(r.costoBase)+' + IVA'); L.push('Bonif. por pago: '+p(r.costoBase>0?r.descPago/r.costoBase*100:0)+'%'); L.push('Costo con bonif. por pago: '+u(r.costo)+' + IVA'); }
+  else L.push('Costo: '+u(r.costo)+' + IVA');
+  L.push('Flete a sucursal: '+u(r.flete)+' + IVA');
+  L.push('Costo puesto en sucursal: '+u(r.costoTot)+' + IVA');
+  L.push('');
+  const totC = r.real>0 ? r.real : r.listaCIva;
+  L.push('Venta: '+u(r.venta)+' + IVA'+(r.cobrado && r.flete>0 ? ' + flete '+u(r.flete) : '')+' (total '+u(totC)+' c/IVA)');
+  L.push('Margen'+(r.hayUsado?' sin usado':'')+': '+u(r.margen)+' ('+p(r.venta>0?r.margen/r.venta*100:0)+'%)');
+  if (r.hayUsado) {
+    L.push('');
+    L.push('Usado tomado: '+u(r.usadoNeto)+' + IVA ('+u(r.usadoCIva)+' c/IVA)');
+    L.push('El usado entra a: '+u(r.costoUsado)+' + IVA');
+    if (r.markup) {
+      L.push('Reventa usado (+'+p(r.markup)+'% s/toma): '+u(r.reventaNeto)+' + IVA');
+      L.push('Margen del usado: '+u(r.reventaNeto - r.usadoNeto));
+      L.push('Margen bruto acumulado: '+u(r.gananciaUsado)+' ('+p(r.rentab)+'% s/capital)');
+    }
+  }
+  if (r.excl.length) L.push('(Sin costo cargado: '+r.excl.join(', ')+')');
+  return L.join('\n');
+}
+function gerCopiarResumen(){
+  const t = gerTextoResumen();
+  if (!t) { alert('No hay datos para copiar.'); return; }
+  const ok = function(){ const b=document.querySelector('[onclick="gerCopiarResumen()"]'); if(b){ const o=b.textContent; b.textContent='✅ Copiado'; setTimeout(function(){ b.textContent=o; },1500);} };
+  const fb = function(){ const ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); ok(); }catch(e){ prompt('Copiá el texto:', t); } document.body.removeChild(ta); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, fb); else fb();
+}
 function renderGerencia(){
   const box = document.getElementById('gerView'); if (!box) return;
   if (!_gerOK) {
@@ -3665,7 +3706,7 @@ function renderGerencia(){
   const r = calcularGerencia();
   const fU = function(v){ return 'USD '+v.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}); };
   const fP = function(v){ return r.tc ? ' · $ '+Math.round(v*r.tc).toLocaleString('es-AR') : ''; };
-  let h = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 style="font-size:1.05rem;">🔒 Gerencia — análisis de costo</h2><span><button class="btn-opcionales" onclick="renderGerencia()">↻ Actualizar</button> <button class="btn-opcionales" onclick="gerSalir()">Bloquear</button></span></div>';
+  let h = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h2 style="font-size:1.05rem;">🔒 Gerencia — análisis de costo</h2><span><button class="btn-opcionales" onclick="renderGerencia()">↻ Actualizar</button> <button class="btn-opcionales" onclick="gerCopiarResumen()">📋 Copiar resumen</button> <button class="btn-opcionales" onclick="gerSalir()">Bloquear</button></span></div>';
   if (!presupuesto.length) { box.innerHTML = h+'<div class="ger-card">No hay productos en el presupuesto.</div>'; return; }
   if (!r.tc) { box.innerHTML = h+'<div class="ger-card">Cargá el tipo de cambio en la pestaña Presupuesto.</div>'; return; }
   const _nhH = _gerNHHtml(fU, fP);
