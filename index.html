@@ -3527,6 +3527,14 @@ function gerSetPagoDesc(marca, v){ _gerPagoDesc[marca] = Math.max(0, Math.min(10
 var _gerReal = 0;
 var _gerFleteCobrado = true;
 var _gerMarkup = 0;
+function gerSetReventa(v, conIva){
+  let n = parseFloat(String(v).replace(/\./g,'').replace(',','.'))||0;
+  const u = calcularGerencia().usadoCIva;
+  if (!(u>0)) { alert('Cargá primero el valor del usado.'); renderGerencia(); return; }
+  if (!conIva) n = n*1.105;
+  _gerMarkup = n>0 ? (n/u - 1)*100 : 0;
+  renderGerencia();
+}
 function gerSetMarkup(v){ _gerMarkup = parseFloat(String(v).replace(',','.'))||0; renderGerencia(); }
 function gerSetFlete(v){ _gerFleteCobrado = !!v; renderGerencia(); }
 function _gerFleteUSD(it){
@@ -3740,9 +3748,9 @@ function renderGerencia(){
     '<tr><td>Usado tomado (neto s/IVA 10,5%)</td><td>'+fU(r.usadoNeto)+fP(r.usadoNeto)+'</td></tr>'+
     '<tr><td>Cobrás neto (venta'+(r.cobrado&&r.flete>0?' + flete':'')+' − usado)</td><td>'+fU(r.cobro)+fP(r.cobro)+'</td></tr>'+
     '<tr style="font-weight:700;background:#fff8e1"><td>👉 Costo al que entra el usado (costo + flete − cobro)</td><td>'+fU(r.costoUsado)+fP(r.costoUsado)+'</td></tr>'+
-    '<tr><td>Markup sobre el precio de toma (%)</td><td><input type="text" inputmode="decimal" value="'+(r.markup?String(r.markup).replace('.',','):'')+'" placeholder="0" onchange="gerSetMarkup(this.value)" style="width:70px;padding:4px 6px;border:1.5px solid #bbb;border-radius:6px;text-align:right;"> %</td></tr>'+
-    '<tr><td>Precio de reventa esperado (c/IVA)</td><td>'+fU(r.reventaCIva)+fP(r.reventaCIva)+'</td></tr>'+
-    '<tr><td>Precio de reventa esperado (neto s/IVA 10,5%)</td><td>'+fU(r.reventaNeto)+fP(r.reventaNeto)+'</td></tr>'+
+    '<tr><td>Markup sobre el precio de toma (%)</td><td><input type="text" inputmode="decimal" value="'+(r.markup?(Math.round(r.markup*10)/10).toString().replace('.',','):'')+'" placeholder="0" onchange="gerSetMarkup(this.value)" style="width:70px;padding:4px 6px;border:1.5px solid #bbb;border-radius:6px;text-align:right;"> %</td></tr>'+
+    '<tr><td>Precio de reventa esperado (c/IVA)</td><td>USD <input type="text" inputmode="decimal" value="'+(r.markup?Math.round(r.reventaCIva).toLocaleString('es-AR'):'')+'" placeholder="'+Math.round(r.usadoCIva).toLocaleString('es-AR')+'" onchange="gerSetReventa(this.value,true)" style="width:110px;padding:4px 6px;border:1.5px solid #bbb;border-radius:6px;text-align:right;">'+fP(r.reventaCIva)+'</td></tr>'+
+    '<tr><td>Precio de reventa esperado (+ IVA, neto s/IVA 10,5%)</td><td>USD <input type="text" inputmode="decimal" value="'+(r.markup?Math.round(r.reventaNeto).toLocaleString('es-AR'):'')+'" placeholder="'+Math.round(r.usadoNeto).toLocaleString('es-AR')+'" onchange="gerSetReventa(this.value,false)" style="width:110px;padding:4px 6px;border:1.5px solid #bbb;border-radius:6px;text-align:right;">'+fP(r.reventaNeto)+'</td></tr>'+
     '<tr style="font-weight:700;background:#e8f5e9"><td>💰 Margen del negocio vendiendo el usado con el markup (reventa neta − costo del usado)</td><td>'+fU(r.gananciaUsado)+fP(r.gananciaUsado)+'</td></tr>'+
     '<tr style="font-weight:700;background:#e8f5e9"><td>📈 Rentabilidad sobre el capital (ganancia ÷ costo + flete del nuevo)</td><td>'+r.rentab.toFixed(1).replace('.',',')+'%</td></tr>'+
     '</table><div style="font-size:0.74rem;color:#777;margin-top:8px;">Si el costo al que entra es negativo, el cobro ya supera el costo del equipo. Todo sobre valores sin IVA y sin flete.</div></div>';
