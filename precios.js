@@ -1005,23 +1005,23 @@ const PRODUCTOS = [
   },
 
   // ─── CONESE ────────────────────────────────────────────
-  { marca:"CONESE", lista:"N°97", vigencia:"06/11/2026", moneda:"Pesos", conIVA:false,
-    condiciones:"Contado (0-30 dias): -15% dto. 5 valores mensuales (0-120 dias): -5% dto. 8 cuotas mensuales (0-210 dias): NETO.",
+  { marca:"CONESE", lista:"N°98", vigencia:"28/12/2026", moneda:"Pesos", conIVA:false,
+    condiciones:"Contado (0-30 dias) o transferencia: -15% dto. 4 valores mensuales (0-90 dias): -8% dto. 7 cuotas mensuales (0-180 dias), credito bancario o tarjeta: NETO.",
     items:[
-      { modelo:"TA-2.0 Tanque 2.000 lts", desc:"2.000 lts, 2 ejes c/boca pasa-hombre - ll. simples 15 o 16", precio:10000000, cubiertasQty:true, selOpc:["bomba","cuentalitros","luces_com","luces_led"] },
-      { modelo:"TA-3.0 Tanque 3.000 lts", desc:"3.000 lts, 2 ejes c/boca pasa-hombre - ll. simples 15 o 16", precio:10910000, cubiertasQty:true, selOpc:["bomba","cuentalitros","luces_com","luces_led"] },
-      { modelo:"TCA3-2 Tanque 3.000 lts + Taller", desc:"3.000 lts + cajon herramientas + 2 bauleras 1m + Tanque FV FP 750 lts arriba - ll. duales 15-16 o simples 17", precio:19770000, cubiertasQty:true, selOpc:["bomba","cuentalitros","luces_com","luces_led"] },
-      { modelo:"TCA4-2 Tanque 4.000 lts + Taller", desc:"4.000 lts + cajon herramientas + 2 bauleras + Tanque FV FP 1.000 lts arriba - ll. 8,25x22,5 o duales 16 o alta flotacion", precio:25160000, cubiertasQty:true, selOpc:["luces_com","luces_led"] },
-      { modelo:"TCA5-2 Tanque 5.000 lts + Taller", desc:"5.000 lts + cajon herramientas + 2 bauleras 1,50m + Tanque FV FP 1.000 lts arriba - ll. 8,25x22,5 o duales 16 o alta flotacion", precio:28150000, cubiertasQty:true, selOpc:["luces_com","luces_led"], altaFlotacionQty:true },
-      { modelo:"TCA6-2 Tanque 6.000 lts + Taller", desc:"6.000 lts + cajon herramientas + 2 bauleras 1,50m + Tanque FV FP 1.000 lts arriba - ll. 8,25x22,5 o duales 16 o alta flotacion", precio:30620000, cubiertasQty:true, selOpc:["luces_com","luces_led"], altaFlotacionQty:true },
-      { modelo:"TT-1 Tanque 5.000 lts + Taller Rodante", desc:"5.000 lts + taller rodante + 2 tanques INOX 400 lts agua + bauleras - ll. duales 16 ctro gde o alta flotacion 400x60x15,1/2", precio:39890000,
+      { modelo:"TA-2.0 Tanque 2.000 lts", desc:"2.000 lts, 2 ejes c/boca pasa-hombre - ll. simples 15 o 16", precio:10500000, cubiertasQty:true, selOpc:["bomba","cuentalitros","luces_com","luces_led"] },
+      { modelo:"TA-3.0 Tanque 3.000 lts", desc:"3.000 lts, 2 ejes c/boca pasa-hombre - ll. simples 15 o 16", precio:11460000, cubiertasQty:true, selOpc:["bomba","cuentalitros","luces_com","luces_led"] },
+      { modelo:"TCA3-2 Tanque 3.000 lts + Taller", desc:"3.000 lts + cajon herramientas + 2 bauleras 1m + Tanque FV FP 750 lts arriba - ll. duales 15-16 o simples 17", precio:20760000, cubiertasQty:true, selOpc:["bomba","cuentalitros","luces_com","luces_led"] },
+      { modelo:"TCA4-2 Tanque 4.000 lts + Taller", desc:"4.000 lts + cajon herramientas + 2 bauleras + Tanque FV FP 1.000 lts arriba - ll. 8,25x22,5 o duales 16 o alta flotacion", precio:26420000, cubiertasQty:true, selOpc:["luces_com","luces_led"] },
+      { modelo:"TCA5-2 Tanque 5.000 lts + Taller", desc:"5.000 lts + cajon herramientas + 2 bauleras 1,50m + Tanque FV FP 1.000 lts arriba - ll. 8,25x22,5 o duales 16 o alta flotacion", precio:29560000, cubiertasQty:true, selOpc:["luces_com","luces_led"], altaFlotacionQty:true },
+      { modelo:"TCA6-2 Tanque 6.000 lts + Taller", desc:"6.000 lts + cajon herramientas + 2 bauleras 1,50m + Tanque FV FP 1.000 lts arriba - ll. 8,25x22,5 o duales 16 o alta flotacion", precio:32160000, cubiertasQty:true, selOpc:["luces_com","luces_led"], altaFlotacionQty:true },
+      { modelo:"TT-1 Tanque 5.000 lts + Taller Rodante", desc:"5.000 lts + taller rodante + 2 tanques INOX 400 lts agua + bauleras - ll. duales 16 ctro gde o alta flotacion 400x60x15,1/2", precio:41890000,
         cubiertasQty:true, altaFlotacionQty:true
       },
-      { modelo:"TT-2 Tanque 3.000 lts + Taller Rodante", desc:"3.000 lts + taller rodante + tanque INOX 500 lts agua + bauleras - ll. duales 16 ctro gde", precio:31910000,
+      { modelo:"TT-2 Tanque 3.000 lts + Taller Rodante", desc:"3.000 lts + taller rodante + tanque INOX 500 lts agua + bauleras - ll. duales 16 ctro gde", precio:33510000,
         cubiertasQty:true, selOpc:["bomba","cuentalitros"]
       },
       { modelo:"TRD-2 Taller Dron", desc:"4,60m largo x 1,90 ancho x 1,80 alto - divisorio, 5 puertas c/amortiguador, escalera, terraza y barandas pleg. - ll. simples 15 o 16 - sin cubiertas",
-        precio:29610000,
+        precio:31100000,
         cubiertasQty:true,
         opcionales:[
           { id:"trd2_tanque_inox", label:"Tanque 1.100 lts Acero Inoxidable 304 L2B (c/soporte grupo + banco)", precio:4850000, defecto:false },
